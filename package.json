@@ -1,0 +1,11 @@
+{
+  "name": "symptosense-ai",
+  "version": "1.0.0",
+  "description": "Dynamic AI Health Triage Agent Blueprint",
+  "scripts": {
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "vite": "^5.2.11"
+  }
+}

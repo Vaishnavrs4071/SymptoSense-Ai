@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SymptoSense AI - Dynamic AI Health Triage Agent Blueprint</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load html2pdf.js via CDN for high fidelity PDF printing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 10.5h-5.5V5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v5.5H5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5h5.5V19c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-5.5H19c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5z"/>
+                </svg>
+            </div>
+            <div>
+                <h1>SymptoSense AI Engine</h1>
+                <div class="subtitle">Dynamic AI Risk Assessment Blueprint</div>
+            </div>
+        </div>
+        
+        <div class="header-controls">
+            <button class="btn-action" id="btn-reset-app">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                Reset Engine
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- LEFT COLUMN: Clinical Presets & Patient Intake -->
+        <div class="left-col">
+            <!-- Demo Preset Cases -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M3 20v-8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8M3 12h8M14 12h7M14 16h7"/></svg>
+                    Clinical Case Presets
+                </div>
+                <div class="preset-list" id="preset-list">
+                    <!-- Dynamic presets inserted by JS -->
+                </div>
+            </div>
+
+            <!-- Patient Demographics Card -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Patient Profile
+                </div>
+
+                <div class="form-group">
+                    <label for="input-name">Patient Name</label>
+                    <input type="text" id="input-name" placeholder="Enter patient name..." value="Jane Doe">
+                </div>
+                
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label for="input-age">Age (Years)</label>
+                        <span class="slider-val" id="age-display">30</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="input-age" min="0" max="100" value="30">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Assigned Gender</label>
+                    <div class="gender-selector">
+                        <button type="button" class="btn-select active" data-gender="female">Female</button>
+                        <button type="button" class="btn-select" data-gender="male">Male</button>
+                        <button type="button" class="btn-select" data-gender="other">Other</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clinical History & Risk Factors Card -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Clinical History & Risk Factors
+                </div>
+
+                <!-- AVPU scale -->
+                <div class="form-group">
+                    <label for="input-avpu">Consciousness Level (AVPU Scale)</label>
+                    <select id="input-avpu">
+                        <option value="alert" selected>Alert (Normal / Awake)</option>
+                        <option value="voice">Voice (Responds to voice prompts)</option>
+                        <option value="pain">Pain (Responds only to painful stimuli)</option>
+                        <option value="unresponsive">Unresponsive (No response)</option>
+                    </select>
+                </div>
+
+                <!-- Pre-existing conditions -->
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Comorbidities / Medical History</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label" id="lbl-history-diabetes">
+                            <input type="checkbox" id="history-diabetes">
+                            Diabetes
+                        </label>
+                        <label class="checkbox-label" id="lbl-history-hypertension">
+                            <input type="checkbox" id="history-hypertension">
+                            Hypertension
+                        </label>
+                        <label class="checkbox-label" id="lbl-history-copd">
+                            <input type="checkbox" id="history-copd">
+                            COPD / Asthma
+                        </label>
+                        <label class="checkbox-label" id="lbl-history-heart">
+                            <input type="checkbox" id="history-heart">
+                            Heart Disease
+                        </label>
+                        <label class="checkbox-label" id="lbl-history-immuno">
+                            <input type="checkbox" id="history-immuno">
+                            Immunocompromised
+                        </label>
+                        <label class="checkbox-label" id="lbl-history-anticoag">
+                            <input type="checkbox" id="history-anticoag">
+                            On Anticoagulants
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Recent Risk Factors -->
+                <div class="form-group" style="margin-bottom: 4px;">
+                    <label>Recent Risk Exposures</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label" id="lbl-risk-surgery">
+                            <input type="checkbox" id="risk-surgery">
+                            Recent Surgery
+                        </label>
+                        <label class="checkbox-label" id="lbl-risk-trauma">
+                            <input type="checkbox" id="risk-trauma">
+                            Recent Trauma
+                        </label>
+                        <label class="checkbox-label" id="lbl-risk-travel">
+                            <input type="checkbox" id="risk-travel">
+                            Recent Long Travel
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clinical Vital Signs Intake Card -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    Clinical Vital Signs
+                </div>
+
+                <!-- SpO2 -->
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label for="vital-spo2">Oxygen Saturation (SpO₂)</label>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="vital-badge" id="vital-spo2-badge">Normal</span>
+                            <span class="slider-val" id="vital-spo2-display">98%</span>
+                        </div>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="vital-spo2" min="70" max="100" value="98">
+                    </div>
+                </div>
+
+                <!-- Heart Rate -->
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label for="vital-hr">Heart Rate (HR)</label>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="vital-badge" id="vital-hr-badge">Normal</span>
+                            <span class="slider-val" id="vital-hr-display">75 bpm</span>
+                        </div>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="vital-hr" min="30" max="200" value="75">
+                    </div>
+                </div>
+
+                <!-- Systolic Blood Pressure -->
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label for="vital-sbp">Systolic Blood Pressure (SBP)</label>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="vital-badge" id="vital-sbp-badge">Normal</span>
+                            <span class="slider-val" id="vital-sbp-display">120 mmHg</span>
+                        </div>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="vital-sbp" min="50" max="220" value="120">
+                    </div>
+                </div>
+
+                <!-- Temperature -->
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label for="vital-temp">Body Temperature</label>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="vital-badge" id="vital-temp-badge">Normal</span>
+                            <span class="slider-val" id="vital-temp-display">98.6°F</span>
+                        </div>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="vital-temp" min="94" max="106" step="0.1" value="98.6">
+                    </div>
+                </div>
+
+                <!-- Respiratory Rate -->
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label for="vital-rr">Respiratory Rate (RR)</label>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span class="vital-badge" id="vital-rr-badge">Normal</span>
+                            <span class="slider-val" id="vital-rr-display">16 bpm</span>
+                        </div>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="vital-rr" min="8" max="50" value="16">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Symptom Intake Card -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Symptom Analysis
+                </div>
+
+                <div class="form-group">
+                    <label for="symptom-text">Describe Symptoms (Natural Language)</label>
+                    <div class="input-desc">NLP extracts severity, keywords, and duration dynamically.</div>
+                    <textarea id="symptom-text" placeholder="Describe symptoms... (e.g., 'I have sharp chest pain for 2 hours with severe fatigue')"></textarea>
+                </div>
+
+                <div style="display: flex; gap: 8px; margin-top: -6px; margin-bottom: 16px;">
+                    <button type="button" class="btn-action primary" id="btn-analyze-ai" style="flex: 1; padding: 6px 12px; font-size: 0.8rem;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><path d="M24 11.5c0 .28-.22.5-.5.5h-4v4c0 .28-.22.5-.5.5s-.5-.22-.5-.5v-4h-4c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h4v-4c0-.28.22-.5.5-.5s.5.22.5.5v4h4c.28 0 .5.22.5.5zM9.5 16.5c0 .28-.22.5-.5.5h-3v3c0 .28-.22.5-.5.5s-.5-.22-.5-.5v-3H2c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h3v-3c0-.28.22-.5.5-.5s.5.22.5.5v3h3c.28 0 .5.22.5.5z"/></svg>
+                        Evaluate with Gemma / Gemini AI
+                    </button>
+                    <button type="button" class="btn-action" id="btn-toggle-ai-config" title="Gemini/Gemma AI API Key Configuration" style="flex: 0 0 40px; padding: 0; display: flex; align-items: center; justify-content: center;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                </div>
+
+                <div id="ai-config-panel" style="display: none; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label for="input-api-key" style="margin: 0; font-size: 0.75rem;">Google AI Studio API Key</label>
+                        <span id="ai-key-status" style="font-size: 0.65rem; color: var(--text-muted); font-weight: bold;">Not Configured</span>
+                    </div>
+                    <input type="password" id="input-api-key" placeholder="AI Studio Key (AIzaSy...)" style="margin-bottom: 8px; font-size: 0.8rem; padding: 6px 10px;">
+                    
+                    <div class="form-group" style="margin-bottom: 8px;">
+                        <label for="ai-model-select" style="font-size: 0.75rem; margin-bottom: 4px;">Active LLM Model</label>
+                        <select id="ai-model-select" style="font-size: 0.8rem; padding: 6px 10px;">
+                            <option value="gemma-4-e2b-it" selected>Gemma 4 E2B Instruct (Recommended)</option>
+                            <option value="gemma-4-e4b-it">Gemma 4 E4B Instruct</option>
+                            <option value="gemma-4-26b-a4b-it">Gemma 4 26B MoE</option>
+                            <option value="gemma-4-31b-it">Gemma 4 31B Dense</option>
+                            <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                        </select>
+                    </div>
+
+                    <div style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.3;">
+                        Your key is saved locally in your browser storage. Get a free API Key at the <a href="https://aistudio.google.com/" target="_blank" style="color: var(--primary); text-decoration: underline;">Google AI Studio Console</a>. If left blank, the system will use a local simulated intelligence model.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="symptom-select">Select Primary Symptom (Manual Override)</label>
+                    <select id="symptom-select">
+                        <option value="">-- Choose Symptom --</option>
+                        <!-- Filled by JS -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label for="input-severity">Base Symptom Severity</label>
+                        <span class="slider-val" id="severity-display">4</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="input-severity" min="1" max="10" value="4">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label for="input-duration">Duration (Days)</label>
+                        <span class="slider-val" id="duration-display">3</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="input-duration" min="0" max="30" value="3">
+                    </div>
+                </div>
+
+                <!-- Parsed Clinical Features Output -->
+                <div class="parsed-features">
+                    <div class="parsed-title" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Extracted Features</span>
+                        <span id="ai-mode-badge" style="font-size: 0.65rem; padding: 1px 6px; border-radius: 4px; background: rgba(255,255,255,0.04); color: var(--text-muted); font-weight: bold;">Rule Engine</span>
+                    </div>
+                    <div class="feature-tag-container" id="feature-tags">
+                        <span style="color: var(--text-muted); font-size: 0.75rem; font-style: italic;">No features extracted yet. Start typing above.</span>
+                    </div>
+                    <!-- AI clinical reasoning box -->
+                    <div id="ai-clinical-explanation" style="display: none; font-size: 0.75rem; border-left: 2px solid var(--secondary); background: rgba(99, 102, 241, 0.05); padding: 8px; border-radius: 4px; margin-top: 8px; color: var(--text-secondary); line-height: 1.4;">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Risk Calculator Engine & Decisions -->
+        <div class="right-col">
+            <!-- Mathematical Engine Details -->
+            <div class="glass-card">
+                <div class="math-board">
+                    <div class="math-title">Urgency Score Formula Breakdown</div>
+                    <div class="math-formula" style="font-size: 0.75rem; gap: 4px;">
+                        <div class="math-block">
+                            <span class="math-lbl">Severity</span>
+                            <span class="math-num severity" id="formula-severity">0</span>
+                        </div>
+                        <span class="math-op">×</span>
+                        <div class="math-block">
+                            <span class="math-lbl">M (Age)</span>
+                            <span class="math-num age" id="formula-age">1.0</span>
+                        </div>
+                        <span class="math-op">×</span>
+                        <div class="math-block">
+                            <span class="math-lbl">M (Gender)</span>
+                            <span class="math-num gender" id="formula-gender">1.0</span>
+                        </div>
+                        <span class="math-op">+</span>
+                        <div class="math-block" style="border-color: var(--color-medium-glow);">
+                            <span class="math-lbl">SIRS</span>
+                            <span class="math-num sirs" id="formula-sirs">+0.0</span>
+                        </div>
+                        <span class="math-op">+</span>
+                        <div class="math-block" style="border-color: var(--color-high-glow);">
+                            <span class="math-lbl">qSOFA</span>
+                            <span class="math-num qsofa" id="formula-qsofa">+0.0</span>
+                        </div>
+                        <span class="math-op">+</span>
+                        <div class="math-block" style="border-color: var(--secondary-glow);">
+                            <span class="math-lbl">AVPU</span>
+                            <span class="math-num avpu" id="formula-avpu">+0.0</span>
+                        </div>
+                        <span class="math-op">+</span>
+                        <div class="math-block" style="border-color: var(--primary-glow);">
+                            <span class="math-lbl">History</span>
+                            <span class="math-num history" id="formula-history">+0.0</span>
+                        </div>
+                        <span class="math-op">=</span>
+                        <div class="math-block" style="border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.04);">
+                            <span class="math-lbl">Risk (R)</span>
+                            <span class="math-num total" id="formula-score">0.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Risk Meter -->
+            <div class="glass-card" style="text-align: center;">
+                <div class="card-title" style="justify-content: center; border-bottom: none;">
+                    Clinical Urgency Index
+                </div>
+                <div class="gauge-wrapper">
+                    <svg class="gauge-svg" viewBox="0 0 180 180">
+                        <!-- Background track -->
+                        <path class="gauge-track" d="M 30,140 A 70,70 0 1,1 150,140" />
+                        
+                        <!-- Dynamic indicator bar -->
+                        <path class="gauge-fill" id="gauge-fill" d="M 30,140 A 70,70 0 1,1 150,140" />
+                        
+                        <!-- Threshold marker ticks -->
+                        <line x1="0" y1="0" x2="0" y2="0" id="tick-med" class="gauge-tick-marker" stroke="#f59e0b" stroke-width="4"/>
+                        <line x1="0" y1="0" x2="0" y2="0" id="tick-high" class="gauge-tick-marker" stroke="#ef4444" stroke-width="4"/>
+                    </svg>
+                    <div class="gauge-center-text">
+                        <div class="gauge-score" id="gauge-score-val">0.0</div>
+                        <div class="gauge-label" id="gauge-tier-label">Calculating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clinical Triage Report Card -->
+            <div class="glass-card" id="report-section">
+                <div class="card-title" style="justify-content: space-between; border-bottom: none; padding-bottom: 0;">
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                        Clinical Triage Report
+                    </span>
+                    <button class="btn-action primary" id="btn-download-pdf" style="padding: 6px 12px; font-size: 0.75rem; min-height: 28px; width: auto; flex: 0 0 auto;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                        Download PDF
+                    </button>
+                </div>
+
+                <!-- This is the container that html2pdf will capture -->
+                <div id="triage-report-pdf-area" style="padding: 16px; border-radius: 10px; background: rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.03); margin-top: 14px;">
+                    <!-- Report Header -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(255,255,255,0.08); padding-bottom: 12px; margin-bottom: 16px;">
+                        <div>
+                            <div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: #fff; letter-spacing: -0.01em;">SYMPTOSENSE CLINICAL TRIAGE REPORT</div>
+                            <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">AI Risk Assessment Summary</div>
+                        </div>
+                        <div id="report-timestamp" style="font-size: 0.75rem; color: var(--text-muted); text-align: right;">--/--/---- --:--</div>
+                    </div>
+
+                    <!-- Grid of Patient Details -->
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; font-size: 0.8rem;">
+                        <div style="background: rgba(255,255,255,0.02); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                            <span style="color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase; font-weight: 600;">Patient Name</span>
+                            <div id="report-name" style="font-weight: 700; color: #fff; margin-top: 2px;">Jane Doe</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                            <span style="color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase; font-weight: 600;">Demographics Profile</span>
+                            <div id="report-demographics" style="font-weight: 700; color: #fff; margin-top: 2px;">30 Years, Female</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                            <span style="color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase; font-weight: 600;">Primary Symptom</span>
+                            <div id="report-symptom" style="font-weight: 700; color: #fff; margin-top: 2px;">Unspecified</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                            <span style="color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase; font-weight: 600;">Clinical Duration</span>
+                            <div id="report-duration" style="font-weight: 700; color: #fff; margin-top: 2px;">3 Days</div>
+                        </div>
+                        <div style="grid-column: span 2; background: rgba(255,255,255,0.02); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                            <span style="color: var(--text-muted); font-size: 0.65rem; text-transform: uppercase; font-weight: 600;">Recorded Vital Signs</span>
+                            <div id="report-vitals" style="font-weight: 700; color: #fff; margin-top: 2px; font-family: var(--font-heading);">SpO₂: 98% | HR: 75 bpm | SBP: 120 mmHg | Temp: 98.6°F | RR: 16 bpm</div>
+                        </div>
+                    </div>
+
+                    <!-- Triage Care Recommendation Card -->
+                    <div id="report-triage-badge-panel" style="padding: 16px; border-radius: 8px; text-align: center; margin-bottom: 16px; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.1);">
+                        <span id="report-urgency-tier-badge" style="display: inline-block; padding: 2px 10px; border-radius: 30px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; background: rgba(255,255,255,0.05); color: var(--text-muted);">Assessment Needed</span>
+                        <div id="report-triage-title" style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 4px; color: var(--text-primary);">Triage Suspended</div>
+                        <div id="report-triage-score-line" style="font-size: 0.75rem; color: var(--text-secondary);">Urgency Index Score: <strong id="report-score-val">0.00</strong></div>
+                    </div>
+
+                    <!-- Fired Modifiers Matrix Table -->
+                    <div style="margin-bottom: 16px;">
+                        <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">Calculations Matrix & Modifiers</div>
+                        <div style="border: 1px solid rgba(255,255,255,0.05); border-radius: 6px; overflow: hidden; background: rgba(0,0,0,0.1);">
+                            <table style="width: 100%; font-size: 0.75rem; border-collapse: collapse;">
+                                <tr style="background: rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 6px 10px; color: var(--text-muted);">Base Symptom Severity</td>
+                                    <td id="report-matrix-severity" style="padding: 6px 10px; text-align: right; font-weight: 700; color: #fff;">0 / 10</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 6px 10px; color: var(--text-muted);">Demographic Multipliers</td>
+                                    <td id="report-matrix-demographics" style="padding: 6px 10px; text-align: right; font-weight: 700; color: #fff;">1.00x</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 6px 10px; color: var(--text-muted);">SIRS Criteria Points</td>
+                                    <td id="report-matrix-sirs" style="padding: 6px 10px; text-align: right; font-weight: 700; color: #fff;">+0.00</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 6px 10px; color: var(--text-muted);">qSOFA Score Points</td>
+                                    <td id="report-matrix-qsofa" style="padding: 6px 10px; text-align: right; font-weight: 700; color: #fff;">+0.00</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <td style="padding: 6px 10px; color: var(--text-muted);">Hypoxic Override</td>
+                                    <td id="report-matrix-override" style="padding: 6px 10px; text-align: right; font-weight: 700; color: #fff;">Inactive</td>
+                                </tr>
+                                <tr style="background: rgba(255,255,255,0.03); font-weight: 700;">
+                                    <td style="padding: 8px 10px; color: var(--text-primary);">Total Urgency Index (R)</td>
+                                    <td id="report-matrix-score" style="padding: 8px 10px; text-align: right; color: var(--primary); font-size: 0.85rem;">0.00</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- AI Justification notes -->
+                    <div style="margin-bottom: 16px;">
+                        <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">Clinical Justification (AI Notes)</div>
+                        <div id="report-clinical-notes" style="font-size: 0.75rem; color: var(--text-secondary); background: rgba(99, 102, 241, 0.05); border-left: 2px solid var(--secondary); padding: 8px 10px; border-radius: 6px; line-height: 1.4; font-style: italic;">
+                            No diagnostic justification generated. Please run Gemma/Gemini AI evaluation.
+                        </div>
+                    </div>
+
+                    <!-- Clinical Instructions -->
+                    <div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">Recommended Action Checklist</div>
+                        <div id="report-action-checklist" style="display: flex; flex-direction: column; gap: 4px;">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Signature / Disclaimer -->
+                    <div style="margin-top: 20px; border-top: 1px dashed rgba(255,255,255,0.08); padding-top: 12px; font-size: 0.65rem; color: var(--text-muted); line-height: 1.3; text-align: center;">
+                        This report is a simulated clinical decision support blueprint output generated by SymptoSense AI. 
+                        It is intended for developer verification and protocol testing purposes only, not for direct medical diagnosis.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fired Rules Registry -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Fired Medical Protocol Rules
+                </div>
+                <div class="rule-log">
+                    <div class="rule-log-title">Active Logical Chain</div>
+                    <div class="rule-list" id="rule-log-list">
+                        <div class="rule-item">Initializing rules engine...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anatomical Map Card -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 14.14 14.14M12 2v20M2 12h20"/></svg>
+                    Anatomical System Map
+                </div>
+                <div class="body-map-container">
+                    <svg viewBox="0 0 100 220" class="body-map-svg">
+                        <!-- Head / Brain (Neurological) -->
+                        <circle cx="50" cy="28" r="15" class="body-part neurological" data-system="neurological"/>
+                        <!-- Neck -->
+                        <rect x="47" y="43" width="6" height="8" rx="2" class="body-part general" data-system="general"/>
+                        <!-- Chest (Cardiovascular / Respiratory) -->
+                        <path d="M35 51h30v40H35z" class="body-part cardiovascular respiratory" data-system="cardiovascular"/>
+                        <!-- Abdomen (Gastrointestinal) -->
+                        <path d="M35 91h30v35H35z" class="body-part gastrointestinal" data-system="gastrointestinal"/>
+                        <!-- Left Arm -->
+                        <path d="M35 51L15 95l6 4 14-36z" class="body-part general" data-system="general"/>
+                        <!-- Right Arm -->
+                        <path d="M65 51l20 44-6 4-14-36z" class="body-part general" data-system="general"/>
+                        <!-- Left Leg -->
+                        <path d="M37 126l-7 75h10l7-75z" class="body-part general" data-system="general"/>
+                        <!-- Right Leg -->
+                        <path d="M63 126l7 75H60l-7-75z" class="body-part general" data-system="general"/>
+                        
+                        <!-- Glow markers over chest systems -->
+                        <circle cx="45" cy="65" r="4" fill="none" stroke="#ef4444" stroke-width="1.5" class="body-part cardiovascular" data-system="cardiovascular" style="opacity: 0.8; fill: #ef4444;"/>
+                        <circle cx="55" cy="75" r="4" fill="none" stroke="#3b82f6" stroke-width="1.5" class="body-part respiratory" data-system="respiratory" style="opacity: 0.8; fill: #3b82f6;"/>
+                    </svg>
+            </div>
+        </div>
+    </div>
+</main>
+
+    <footer>
+        <p>SymptoSense AI: Risk Assessment Blueprint. Built with high-fidelity rule-based calculation models for developer simulation and clinic triage modeling. © 2026 Antigravity Systems.</p>
+    </footer>
+
+    <!-- Dedicated A4/Letter Professional PDF Report Template (Hidden off-screen for PDF generation) -->
+    <div style="position: absolute; left: -9999px; top: -9999px; width: 790px;">
+        <div id="triage-report-print-template">
+            <!-- Header Branding -->
+            <div class="print-header">
+                <div class="print-logo-sec">
+                    <div class="print-logo-icon">+</div>
+                    <div>
+                        <div class="print-hospital-name">SYMPTOSENSE CLINICAL MEDICAL GROUP</div>
+                        <div class="print-dept-name">Emergency Triage & Decision Support Services</div>
+                    </div>
+                </div>
+                <div class="print-report-meta">
+                    <div class="print-meta-item"><strong>Report ID:</strong> <span id="print-report-id">TR-2026-9827</span></div>
+                    <div class="print-meta-item"><strong>Timestamp:</strong> <span id="print-timestamp">--/--/---- --:--</span></div>
+                </div>
+            </div>
+            
+            <div class="print-title">CLINICAL TRIAGE ASSESSMENT REPORT</div>
+
+            <!-- Section 1: Patient demographics -->
+            <div class="print-section-title">1. Patient Demographic Profile</div>
+            <table class="print-table-info">
+                <tr>
+                    <th style="padding: 4px 6px;">Patient Name:</th>
+                    <td id="print-name" style="padding: 4px 6px;">Jane Doe</td>
+                    <th style="padding: 4px 6px;">Assigned Gender:</th>
+                    <td id="print-gender" style="padding: 4px 6px;">Female</td>
+                </tr>
+                <tr>
+                    <th style="padding: 4px 6px;">Age:</th>
+                    <td id="print-age" style="padding: 4px 6px;">30 Years</td>
+                    <th style="padding: 4px 6px;">Medical Record No:</th>
+                    <td id="print-mrn" style="padding: 4px 6px;">MRN-928173-B</td>
+                </tr>
+            </table>
+
+            <!-- Section 2: Chief Complaint & History -->
+            <div class="print-section-title">2. Subjective Assessment & Clinical History</div>
+            <table class="print-table-info">
+                <tr>
+                    <th style="width: 25%; padding: 4px 6px;">Primary Symptom:</th>
+                    <td id="print-symptom" style="width: 25%; padding: 4px 6px;">Unspecified Symptom</td>
+                    <th style="width: 25%; padding: 4px 6px;">Consciousness (AVPU):</th>
+                    <td id="print-avpu" style="width: 25%; padding: 4px 6px; font-weight: 700;">Alert</td>
+                </tr>
+                <tr>
+                    <th style="padding: 4px 6px;">Clinical Duration:</th>
+                    <td id="print-duration" style="padding: 4px 6px;">3 Day(s)</td>
+                    <th style="padding: 4px 6px;">Comorbidities:</th>
+                    <td id="print-comorbidities" style="padding: 4px 6px;">None reported</td>
+                </tr>
+                <tr>
+                    <th style="padding: 4px 6px;">Risk Exposures:</th>
+                    <td id="print-risks" colspan="3" style="padding: 4px 6px;">None reported</td>
+                </tr>
+                <tr>
+                    <th style="padding: 4px 6px; vertical-align: top;">Symptom Description:</th>
+                    <td id="print-symptom-text" colspan="3" style="font-style: italic; line-height: 1.4; padding: 4px 6px;">"No description provided."</td>
+                </tr>
+            </table>
+
+            <!-- Section 3: Recorded Physiological Vital Signs -->
+            <div class="print-section-title">3. Physiological Vital Signs Intake</div>
+            <table class="print-vitals-table">
+                <thead>
+                    <tr>
+                        <th style="background: #f1f5f9; color: #334155; font-weight: 700; border: 1px solid #cbd5e1; padding: 6px 10px;">Vital Sign Parameter</th>
+                        <th style="background: #f1f5f9; color: #334155; font-weight: 700; border: 1px solid #cbd5e1; padding: 6px 10px;">Recorded Value</th>
+                        <th style="background: #f1f5f9; color: #334155; font-weight: 700; border: 1px solid #cbd5e1; padding: 6px 10px;">Reference Range</th>
+                        <th style="background: #f1f5f9; color: #334155; font-weight: 700; border: 1px solid #cbd5e1; padding: 6px 10px;">Status Assessment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;">Oxygen Saturation (SpO₂)</td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;"><strong id="print-vital-val-spo2">98%</strong></td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px; color: #64748b;">&ge; 95%</td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;"><span id="print-vital-status-spo2" class="print-status-badge normal">Normal</span></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;">Heart Rate (HR)</td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;"><strong id="print-vital-val-hr">75 bpm</strong></td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px; color: #64748b;">60 - 90 bpm</td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;"><span id="print-vital-status-hr" class="print-status-badge normal">Normal</span></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;">Systolic Blood Pressure (SBP)</td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;"><strong id="print-vital-val-sbp">120 mmHg</strong></td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px; color: #64748b;">90 - 120 mmHg</td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;"><span id="print-vital-status-sbp" class="print-status-badge normal">Normal</span></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;">Body Temperature</td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;"><strong id="print-vital-val-temp">98.6°F</strong></td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px; color: #64748b;">96.8°F - 100.4°F</td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;"><span id="print-vital-status-temp" class="print-status-badge normal">Normal</span></td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;">Respiratory Rate (RR)</td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;"><strong id="print-vital-val-rr">16 bpm</strong></td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px; color: #64748b;">12 - 20 bpm</td>
+                        <td style="border: 1px solid #e2e8f0; padding: 6px 10px;"><span id="print-vital-status-rr" class="print-status-badge normal">Normal</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Section 4: Clinical Decision Logic & Indices -->
+            <div class="print-section-title">4. Clinical Scoring Indexes & Rules Evaluated</div>
+            <table class="print-scoring-table">
+                <tr>
+                    <th style="width: 35%; border-bottom: 1px solid #e2e8f0; padding: 6px 10px; text-align: left; color: #475569;">SIRS Criteria Score:</th>
+                    <td style="width: 65%; border-bottom: 1px solid #e2e8f0; padding: 6px 10px;"><strong id="print-sirs-score">0 / 3</strong> <span id="print-sirs-details" style="font-size: 0.8rem; color: #64748b; margin-left: 8px;"></span></td>
+                </tr>
+                <tr>
+                    <th style="border-bottom: 1px solid #e2e8f0; padding: 6px 10px; text-align: left; color: #475569;">qSOFA Screening Score:</th>
+                    <td style="border-bottom: 1px solid #e2e8f0; padding: 6px 10px;"><strong id="print-qsofa-score">0 / 3</strong> <span id="print-qsofa-details" style="font-size: 0.8rem; color: #64748b; margin-left: 8px;"></span></td>
+                </tr>
+                <tr>
+                    <th style="border-bottom: 1px solid #e2e8f0; padding: 6px 10px; text-align: left; color: #475569;">Hypoxic Safety Override:</th>
+                    <td style="border-bottom: 1px solid #e2e8f0; padding: 6px 10px;"><strong id="print-override-status">Inactive</strong></td>
+                </tr>
+            </table>
+
+            <!-- Section 5: Triage Recommendation -->
+            <div class="print-section-title">5. Clinical Triage Recommendation</div>
+            <div id="print-decision-panel" class="print-decision-box low">
+                <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 2px;">Assigned Triage Tier</div>
+                <div id="print-triage-tier" style="font-size: 1.25rem; font-weight: 800; margin-bottom: 4px;">HOME CARE RECOMMENDED</div>
+                <div id="print-triage-score-details" style="font-size: 0.8rem; color: #475569;">Calculated Urgency Index: <strong id="print-urgency-score">0.00</strong> (Thresholds: Med 4.5, High 7.5)</div>
+            </div>
+
+            <div class="print-subheader" style="margin-top: 14px;">Clinical Actions & Instructions Checklist</div>
+            <div id="print-actions-checklist" class="print-checklist">
+                <!-- Injected dynamically -->
+            </div>
+
+            <!-- Section 6: AI Clinical Reasoning Justification -->
+            <div class="print-section-title" style="margin-top: 14px;">6. Clinical Reasoning Justification</div>
+            <div id="print-clinical-justification" style="font-size: 0.8rem; line-height: 1.4; padding: 10px; background: #f8fafc; border-left: 3px solid #6366f1; border-radius: 4px; font-style: italic;">
+                <!-- Injected dynamically -->
+            </div>
+
+            <!-- Signature Block -->
+            <table class="print-signature-table">
+                <tr>
+                    <td style="width: 50%; padding: 0 30px; text-align: center; color: #64748b;">
+                        <div class="signature-line" style="border-bottom: 1px solid #cbd5e1; margin-bottom: 4px; height: 35px;"></div>
+                        Signature of Triaging Medical Officer
+                    </td>
+                    <td style="width: 50%; padding: 0 30px; text-align: center; color: #64748b;">
+                        <div class="signature-line" style="border-bottom: 1px solid #cbd5e1; margin-bottom: 4px; height: 35px;"></div>
+                        Date / Time of Sign-off
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Footer Disclaimer -->
+            <div class="print-footer">
+                CONFIDENTIAL MEDICAL RECORD - SymptoSense AI Decision Support System.<br>
+                This is a computer-generated clinical simulation output intended for protocol testing and review. Not for direct diagnosis.
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
